@@ -73,6 +73,6 @@ If you replace one of these photos, re-export the variants at the same widths an
 
 ## Pending follow-ups
 
-- **CSP:** `_headers` currently has `Content-Security-Policy-Report-Only`. Once the browser console shows no CSP reports on the live site (home, gallery + lightbox, a work page, sending the form), rename it to `Content-Security-Policy`.
-- **HSTS:** `max-age=300` for now. After a clean week, change it to `max-age=63072000; includeSubDomains; preload`.
+- **CSP:** enforced since Phase 5 (Dec 2026). Adding a new third-party script, image, font or API means adding its origin to `_headers` first, or the browser will block it. Check the console on the Pages preview before merging.
+- **HSTS:** `max-age=63072000; includeSubDomains; preload` since Phase 5. Submitting the domain at hstspreload.org is a separate, deliberate step that is very hard to undo; it has not been done.
 - **www → apex:** Cloudflare dashboard → the `evelynmichaelides.com` zone → Rules → Redirect Rules → template "Redirect from WWW to root", status 301, preserve query string. `_redirects` can't do this because it can't match on hostname.
